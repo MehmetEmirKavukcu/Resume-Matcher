@@ -6,7 +6,7 @@ Read this at the start of a session. It says how this copy differs from the orig
 
 - [Resume Matcher](https://github.com/srbhr/Resume-Matcher), cloned into `~/Desktop/cv-building` and used by its owner to build and tailor their own CV.
 - **Added here:** a fact bank. Tailored resumes are built from the master resume, the job posting and the fact bank. Full description: [docs/fact-bank.md](docs/fact-bank.md).
-- The work is committed on the local branch `feature/fact-bank`, not pushed. `origin` is the original project, which we don't push to.
+- The work is on the branch `feature/fact-bank`, backed up to the owner's public fork: <https://github.com/MehmetEmirKavukcu/Resume-Matcher> (git remote `fork`; the branch tracks `fork/feature/fact-bank`, so a plain `git push` backs up new commits). `origin` is the original project: fetch updates from it, never push to it.
 
 ## Running it
 
