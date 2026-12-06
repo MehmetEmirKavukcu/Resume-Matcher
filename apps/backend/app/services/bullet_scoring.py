@@ -82,7 +82,7 @@ def _make_validator(
     return validate
 
 
-def _job_terms(job_keywords: dict[str, Any]) -> set[str]:
+def job_terms(job_keywords: dict[str, Any]) -> set[str]:
     """Extract all JD keyword terms (lowercased) from job_keywords dict."""
     terms: set[str] = set()
     for key in _JOB_TERM_KEYS:
@@ -110,7 +110,7 @@ def keyword_scores(
     Returns:
         Mapping of BulletKey to score (0.0-100.0)
     """
-    terms = _job_terms(job_keywords)
+    terms = job_terms(job_keywords)
     scores: dict[BulletKey, float] = {}
     for key, text, _entry in iter_bullet_rows(data):
         hits = sum(1 for term in terms if keyword_in_text(term, text))

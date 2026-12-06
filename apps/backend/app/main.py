@@ -30,6 +30,8 @@ from app.routers import (
     chatgpt_router,
     config_router,
     enrichment_router,
+    fact_bank_ai_router,
+    fact_bank_router,
     health_router,
     jobs_router,
     resume_wizard_router,
@@ -157,6 +159,8 @@ app.include_router(resume_wizard_router, prefix="/api/v1")
 app.include_router(ats_router, prefix="/api/v1")
 app.include_router(chatgpt_router, prefix="/api/v1")
 app.include_router(writing_router, prefix="/api/v1")
+app.include_router(fact_bank_router, prefix="/api/v1")
+app.include_router(fact_bank_ai_router, prefix="/api/v1")
 # OpenAI redirects to 127.0.0.1:<port>/auth/callback; the path is fixed.
 app.include_router(chatgpt_callback_router)
 

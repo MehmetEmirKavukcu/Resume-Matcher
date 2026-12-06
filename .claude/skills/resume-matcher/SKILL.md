@@ -100,6 +100,13 @@ Run `get_status`. If `master_resumes` is 0, ask the user for their resume file (
 
 With several masters (up to 5, e.g. one per career track), `list_resumes` shows them; tailor from the one that fits the job, or the default.
 
+### Fact bank (optional)
+
+The fact bank holds what the user can truthfully claim beyond one master: other versions of their resume (the same role under another title, with other bullets), extra bullets, projects and skills. Roles are grouped by employer; each has **versions** (a title plus bullets). The master still decides which roles appear; the bank widens them for each job.
+
+- To fill it, extract each other resume as in step 2 (faithfully, nothing improved or invented) and run `add_to_fact_bank resume_data:=@/abs/path/jobs/.work/other.json source="<file name>"`. It adds and never removes. The user can also import and edit it at <http://localhost:3000/fact-bank>.
+- `get_fact_bank` shows it. When a tailoring has gaps (`score.missing_keywords`), ask the user whether they have that experience; if so, add it to the bank (or the master) with their words.
+
 ## 3. Tailor (per job)
 
 Job descriptions come pasted in chat, or as `.md`/`.txt` files in `jobs/` (ignore `jobs/README.md` and the `jobs/done/` and `jobs/.work/` folders). For each job:
@@ -108,6 +115,7 @@ Job descriptions come pasted in chat, or as `.md`/`.txt` files in `jobs/` (ignor
    `add_job job_description=@/abs/path/jobs/acme.md company="Acme" role="Platform Engineer" keywords:=@/abs/path/jobs/.work/acme-keywords.json`
    The keywords object has `required_skills`, `preferred_skills`, `experience_requirements`, `education_requirements`, `key_responsibilities` and `keywords` (lists of short strings); company and role go in the `company` and `role` arguments. A job pasted in chat is saved to `jobs/.work/<company>.md` first (scratch, not the batch); files the user saved in `jobs/` are the batch.
 2. **Read the source.** `get_resume resume_id=<master id>`. Start from its `resume_data` exactly as returned, including `sectionMeta` and `customSections`; a copy from anywhere else fails validation.
+   **With a fact bank** (`get_fact_bank` has entries and the user has not said otherwise): read `get_fact_bank_source source_resume_id=<master id> job_id=<job id>` instead and start from its `resume_data`. It is the master with, per role, the bank title that fits this job best and the most relevant of the master's and the bank's bullets (as many as the master had), plus bank skills the job asks for. Tell the user what `fact_bank_usage` changed. Then pass `use_fact_bank:=true` to `tailor_and_verify` (and to `validate_tailored_resume` with `job_id`, or `save_tailored_resume`), or validation rejects the bank's facts.
 3. **Write the tailored version** by the rules below.
 4. **Save and check:** `tailor_and_verify @/abs/path/jobs/.work/acme-tailor.json` with `{"source_resume_id", "job_id", "resume_data", "title": "<Role> @ <Company>"}`. It validates, saves a new resume (the master is untouched), renders the PDF, parse-checks it, scores it and adds an Applied card to the tracker. Call it **once per job**: every successful call adds another resume and tracker card, so fix things afterwards with `update_resume`.
    - The result is long. The fields you need: `saved`, `resume.resume_id`, `score.overall_score`, `score.missing_keywords`, `page_count` and `issues` (`verify_resume` returns the same `score`, `page_count` and `issues`).

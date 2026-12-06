@@ -63,6 +63,7 @@
     "backToDashboard": "Volver al Panel",
     "goToSettings": "Ir a Configuración",
     "applicationTracker": "Seguimiento de candidaturas",
+    "factBank": "Banco de datos",
     "queue": "Cola de adaptación"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "No se pudieron aplicar las palabras clave. Inténtalo de nuevo.",
       "scoreChange": "Puntuación ATS {before} → {after}",
       "limitReached": "Puedes añadir hasta {max} palabras clave a un currículum."
+    },
+    "factBank": {
+      "label": "Usar el banco de datos",
+      "description": "Incorpora títulos más adecuados, viñetas verídicas adicionales y habilidades de tu banco de datos cuando encajen con este puesto. Tu currículum maestro sigue decidiendo qué puestos aparecen.",
+      "manage": "Gestionar el banco de datos",
+      "usage": "Banco de datos. Títulos cambiados: {titles} · Viñetas extra usadas: {used} de {offered} · Habilidades añadidas: {skills}"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "No se pudo mover la candidatura.",
       "deleteFailed": "No se pudieron eliminar las candidaturas."
     }
+  },
+  "factBank": {
+    "title": "Banco de datos",
+    "subtitle": "Todos los datos verídicos de tu trayectoria, en un solo lugar",
+    "explainer": "Guarda aquí todas las versiones de tu experiencia: títulos y viñetas de currículums y notas anteriores. Al adaptar, tu currículum maestro decide qué puestos y proyectos aparecen. El banco de datos puede poner un título más adecuado, ofrecer viñetas verídicas adicionales para esos puestos y añadir habilidades que pide la oferta. Los puestos que solo están en el banco de datos nunca se añaden.",
+    "enabledLabel": "Usar al adaptar",
+    "enabledDescription": "Define si el interruptor del banco de datos en la página Adaptar empieza activado. Puedes cambiarlo para cada oferta.",
+    "import": {
+      "title": "Añadir datos",
+      "fromResume": "Desde un currículum de la app",
+      "fromResumeDescription": "Copia sus títulos, viñetas, proyectos y habilidades al banco. Se omiten los datos que ya están en el banco.",
+      "selectResume": "Currículum",
+      "importButton": "Añadir al banco de datos",
+      "noResumes": "Aún no hay currículums listos. Sube uno primero en el panel.",
+      "fromFile": "Desde un archivo",
+      "fromFileDescription": "Sube un currículum anterior (PDF o DOCX). La IA lo lee y añade sus datos al banco.",
+      "needsProvider": "Configura un proveedor de IA en Ajustes para leer archivos.",
+      "agentModeHint": "En modo agente, pide a tu agente que añada el archivo: lo lee y llama a add_to_fact_bank.",
+      "chooseFile": "Elegir archivo",
+      "working": "Añadiendo datos...",
+      "added": "Añadido al banco. Puestos: {experiences} · Versiones: {versions} · Viñetas: {bullets} · Proyectos: {projects} · Habilidades: {skills}"
+    },
+    "errors": {
+      "loadFailed": "No se pudo cargar el banco de datos. Comprueba que el backend está en marcha y recarga la página.",
+      "saveFailed": "No se pudo guardar el banco de datos. Inténtalo de nuevo.",
+      "importFailed": "No se pudieron añadir estos datos. Inténtalo de nuevo."
+    },
+    "experiences": {
+      "title": "Experiencia",
+      "add": "Añadir puesto",
+      "empty": "Aún no hay puestos. Añade uno o importa datos de un currículum arriba.",
+      "company": "Empresa",
+      "years": "Fechas",
+      "location": "Ubicación",
+      "remove": "Eliminar puesto",
+      "versionsLabel": "Versiones de este puesto",
+      "versionTitle": "Cargo",
+      "versionSource": "Origen: {source}",
+      "bulletsLabel": "Viñetas, una por línea",
+      "addVersion": "Añadir versión",
+      "removeVersion": "Eliminar versión"
+    },
+    "projects": {
+      "title": "Proyectos",
+      "add": "Añadir proyecto",
+      "empty": "Aún no hay proyectos.",
+      "name": "Nombre del proyecto",
+      "role": "Tu función",
+      "remove": "Eliminar proyecto"
+    },
+    "skills": {
+      "title": "Habilidades",
+      "label": "Habilidades, una por línea",
+      "description": "Se añaden a un currículum adaptado solo cuando la oferta las pide."
+    },
+    "summary": "Puestos: {experiences} · Versiones: {versions} · Viñetas: {bullets} · Habilidades: {skills}",
+    "unsaved": "Cambios sin guardar",
+    "save": "Guardar",
+    "saving": "Guardando...",
+    "saved": "Banco de datos guardado"
   },
   "interviewPrep": {
     "title": "Preparación de entrevista",

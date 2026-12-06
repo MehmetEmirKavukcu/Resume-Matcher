@@ -63,6 +63,7 @@
     "backToDashboard": "Back to Dashboard",
     "goToSettings": "Go to Settings",
     "applicationTracker": "Application Tracker",
+    "factBank": "Fact Bank",
     "queue": "Tailoring Queue"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "Could not apply the keywords. Please try again.",
       "scoreChange": "ATS score {before} → {after}",
       "limitReached": "You can add up to {max} keywords to one resume."
+    },
+    "factBank": {
+      "label": "Use fact bank",
+      "description": "Bring in better-fitting titles, extra true bullets and skills from your fact bank when they suit this job. Your master resume still decides which roles appear.",
+      "manage": "Manage fact bank",
+      "usage": "Fact bank. Titles changed: {titles} · Extra bullets used: {used} of {offered} · Skills added: {skills}"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "Could not move the application.",
       "deleteFailed": "Could not delete the application(s)."
     }
+  },
+  "factBank": {
+    "title": "Fact Bank",
+    "subtitle": "Every true fact about your work, in one place",
+    "explainer": "Keep every version of your experience here: titles and bullets from old resumes and notes. When you tailor, your master resume decides which roles and projects appear. The fact bank can swap in a better-fitting title, offer extra true bullets for those roles, and add skills the job asks for. Roles that are only in the fact bank are never added.",
+    "enabledLabel": "Use when tailoring",
+    "enabledDescription": "Sets whether the fact bank switch on the Tailor page starts on. You can still change it for each job.",
+    "import": {
+      "title": "Add facts",
+      "fromResume": "From a resume in the app",
+      "fromResumeDescription": "Copies its titles, bullets, projects and skills into the bank. Facts already in the bank are skipped.",
+      "selectResume": "Resume",
+      "importButton": "Add to fact bank",
+      "noResumes": "No ready resumes yet. Upload one on the dashboard first.",
+      "fromFile": "From a file",
+      "fromFileDescription": "Upload an old resume (PDF or DOCX). The AI reads it and adds its facts to the bank.",
+      "needsProvider": "Set up an AI provider in Settings to read files.",
+      "agentModeHint": "In agent mode, ask your agent to add the file: it reads it and calls add_to_fact_bank.",
+      "chooseFile": "Choose file",
+      "working": "Adding facts...",
+      "added": "Added to the bank. Roles: {experiences} · Versions: {versions} · Bullets: {bullets} · Projects: {projects} · Skills: {skills}"
+    },
+    "errors": {
+      "loadFailed": "Could not load the fact bank. Check that the backend is running, then reload the page.",
+      "saveFailed": "Could not save the fact bank. Please try again.",
+      "importFailed": "Could not add these facts. Please try again."
+    },
+    "experiences": {
+      "title": "Experience",
+      "add": "Add role",
+      "empty": "No roles yet. Add one, or add facts from a resume above.",
+      "company": "Company",
+      "years": "Dates",
+      "location": "Location",
+      "remove": "Remove role",
+      "versionsLabel": "Versions of this role",
+      "versionTitle": "Job title",
+      "versionSource": "From: {source}",
+      "bulletsLabel": "Bullets, one per line",
+      "addVersion": "Add version",
+      "removeVersion": "Remove version"
+    },
+    "projects": {
+      "title": "Projects",
+      "add": "Add project",
+      "empty": "No projects yet.",
+      "name": "Project name",
+      "role": "Your role",
+      "remove": "Remove project"
+    },
+    "skills": {
+      "title": "Skills",
+      "label": "Skills, one per line",
+      "description": "Added to a tailored resume only when the job description asks for them."
+    },
+    "summary": "Roles: {experiences} · Versions: {versions} · Bullets: {bullets} · Skills: {skills}",
+    "unsaved": "Unsaved changes",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Fact bank saved"
   },
   "interviewPrep": {
     "title": "Interview Prep",

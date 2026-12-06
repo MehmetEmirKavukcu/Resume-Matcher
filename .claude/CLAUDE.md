@@ -122,6 +122,7 @@ apps/
 | MCP server | [mcp-server.md](../docs/agent/features/mcp-server.md) |
 | ATS parse-check | [ats-parse-check.md](../docs/agent/features/ats-parse-check.md) |
 | PostgreSQL backend | [postgres-backend.md](../docs/agent/features/postgres-backend.md) |
+| Fact bank (added in this copy) | [fact-bank.md](../docs/fact-bank.md) |
 
 ---
 

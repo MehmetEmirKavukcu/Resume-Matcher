@@ -37,6 +37,7 @@ from app.db_url import validate_schema_name
 from app.models import (
     ApiKey,
     Application,
+    FactBankRecord,
     Improvement,
     Job,
     QueueItem,
@@ -63,6 +64,9 @@ QueueDeleteOutcome = Literal["deleted", "missing", "in_progress"]
 
 # A user keeps at most this many master resumes (career tracks).
 MAX_MASTER_RESUMES = 5
+
+# The fact bank is a single row.
+FACT_BANK_ID = "default"
 
 # A resume's formatting remembers the save order of this many recent builder sessions.
 TEMPLATE_SETTINGS_SESSIONS_KEPT = 20
@@ -1535,11 +1539,46 @@ class Database:
                 "has_master_resume": master.first() is not None,
             }
 
+    # -- Fact bank -------------------------------------------------------------
+
+    @staticmethod
+    def _fact_bank_to_dict(row: FactBankRecord | None) -> dict[str, Any]:
+        if row is None:
+            return {"data": {}, "enabled": True, "updated_at": None}
+        return {
+            "data": copy.deepcopy(row.data or {}),
+            "enabled": bool(row.enabled),
+            "updated_at": row.updated_at,
+        }
+
+    async def get_fact_bank(self) -> dict[str, Any]:
+        """The fact bank as ``{"data", "enabled", "updated_at"}``; empty if none saved."""
+        async with self._session() as session:
+            row = await session.get(FactBankRecord, FACT_BANK_ID)
+            return self._fact_bank_to_dict(row)
+
+    async def save_fact_bank(
+        self, data: dict[str, Any], enabled: bool
+    ) -> dict[str, Any]:
+        """Replace the fact bank (single row) and return it as get_fact_bank does."""
+        async with self._write_session() as session:
+            row = await session.get(FactBankRecord, FACT_BANK_ID)
+            now = datetime.now(timezone.utc).isoformat()
+            if row is None:
+                row = FactBankRecord(bank_id=FACT_BANK_ID)
+                session.add(row)
+            row.data = copy.deepcopy(data)
+            row.enabled = enabled
+            row.updated_at = now
+            await session.commit()
+            return self._fact_bank_to_dict(row)
+
     async def reset_database(self) -> None:
         """Reset by truncating user-document tables and clearing uploads.
 
-        Clears resumes/jobs/improvements, preview replay data, and tracker applications (leaving
-        orphaned cards after a full data reset would be a bug). Encrypted
+        Clears resumes/jobs/improvements, the fact bank, preview replay data, and
+        tracker applications (leaving orphaned cards after a full data reset would
+        be a bug). Encrypted
         ``api_keys`` are preserved — matching the pre-existing behavior where a
         reset never wiped the user's stored credentials.
 
@@ -1557,6 +1596,7 @@ class Database:
                 await session.execute(delete(Improvement))
                 await session.execute(delete(Job))
                 await session.execute(delete(Resume))
+                await session.execute(delete(FactBankRecord))
                 await session.commit()
 
             uploads_dir = settings.data_dir / "uploads"

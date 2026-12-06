@@ -6,10 +6,13 @@ from typing import Any
 from mcp.types import ToolAnnotations
 
 from app.mcp_server.tools.add_job import add_job
+from app.mcp_server.tools.add_to_fact_bank import add_to_fact_bank
 from app.mcp_server.tools.create_application import create_application
 from app.mcp_server.tools.create_master_resume import create_master_resume
 from app.mcp_server.tools.export_resume_pdf import export_resume_pdf
 from app.mcp_server.tools.extract_document_text import extract_document_text
+from app.mcp_server.tools.get_fact_bank import get_fact_bank
+from app.mcp_server.tools.get_fact_bank_source import get_fact_bank_source
 from app.mcp_server.tools.get_job import get_job
 from app.mcp_server.tools.get_resume import get_resume
 from app.mcp_server.tools.get_resume_job import get_resume_job
@@ -49,6 +52,8 @@ READ_ONLY_TOOLS: list[Tool] = [
     parse_check_resume,
     verify_resume,
     list_applications,
+    get_fact_bank,
+    get_fact_bank_source,
 ]
 
 # Create new records, or refresh a value that can be recomputed.
@@ -59,6 +64,7 @@ ADDITIVE_TOOLS: list[Tool] = [
     tailor_and_verify,
     recalculate_ats_score,
     create_application,
+    add_to_fact_bank,
 ]
 
 # Replace stored content or settings, or overwrite an existing file.

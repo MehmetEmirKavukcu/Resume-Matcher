@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import type { BulletSelectionSummary } from '@/lib/api/resume';
 import type { WritingReport } from '@/lib/api/writing';
+import type { FactBankUsage } from '@/lib/api/fact-bank';
 
 export interface PersonalInfo {
   name: string;
@@ -147,6 +148,8 @@ export interface Data {
   detailed_changes?: ResumeFieldDiff[];
   ats_score?: ATSScore;
   bullet_selection?: BulletSelectionSummary | null;
+  /** How the fact bank widened the source; null when it was not used. */
+  fact_bank?: FactBankUsage | null;
   writing?: WritingReport | null;
   /** Where each forced keyword landed (apply-keywords responses). */
   keyword_placements?: KeywordPlacement[];

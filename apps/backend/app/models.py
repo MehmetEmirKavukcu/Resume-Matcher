@@ -215,3 +215,20 @@ class QueueItem(Base):
     prompt_id: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str] = mapped_column(String, default=_utcnow_iso)
     updated_at: Mapped[str] = mapped_column(String, default=_utcnow_iso)
+
+
+class FactBankRecord(Base):
+    """The user's fact bank: every role version, bullet, project and skill they
+    can truthfully claim, beyond what the master resume shows.
+
+    A single row (``bank_id="default"``). ``data`` holds a ``FactBank`` dict
+    (see ``app/schemas/fact_bank.py``); ``enabled`` is the default for whether
+    tailoring draws on it.
+    """
+
+    __tablename__ = "fact_bank"
+
+    bank_id: Mapped[str] = mapped_column(String, primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    updated_at: Mapped[str] = mapped_column(String, default=_utcnow_iso)

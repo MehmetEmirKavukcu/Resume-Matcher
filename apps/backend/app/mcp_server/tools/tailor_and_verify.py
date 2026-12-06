@@ -6,9 +6,9 @@ from app.mcp_server.tools._shared import (
     guard,
     require_job,
     require_resume,
-    require_structured,
     store_tailored_resume,
     tailoring_report,
+    tailoring_source,
 )
 from app.mcp_server.tools.verify_resume import MaxPages, verify
 from app.schemas import ResumeData
@@ -26,6 +26,7 @@ async def tailor_and_verify(
     print_settings: PageFitSettings | None = None,
     max_pages: MaxPages = None,
     track_application: bool = True,
+    use_fact_bank: bool = False,
 ) -> dict[str, Any]:
     """Validate, save and verify a tailored resume you wrote, in one call.
 
@@ -33,12 +34,14 @@ async def tailor_and_verify(
     and the result includes the same report as verify_resume. If verification itself fails
     after the save, the result has saved true and verify_error instead of the report: do not
     save again, call verify_resume. Fix issues with update_resume, then call verify_resume.
+    Set use_fact_bank when you tailored from get_fact_bank_source.
     """
     source = await require_resume(source_resume_id)
     job = await require_job(job_id)
     candidate = resume_data.model_dump()
     ensure_within_size_limit(candidate)
-    validation = tailoring_report(require_structured(source), candidate)
+    original = await tailoring_source(source, job, use_fact_bank)
+    validation = tailoring_report(original, candidate)
     if not validation["valid"]:
         return {"saved": False, "validation": validation}
     saved = await store_tailored_resume(

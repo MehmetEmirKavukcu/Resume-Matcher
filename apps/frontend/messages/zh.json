@@ -63,6 +63,7 @@
     "backToDashboard": "返回仪表板",
     "goToSettings": "前往设置",
     "applicationTracker": "申请追踪",
+    "factBank": "事实库",
     "queue": "定制队列"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "无法应用关键词，请重试。",
       "scoreChange": "ATS 分数 {before} → {after}",
       "limitReached": "每份简历最多可添加 {max} 个关键词。"
+    },
+    "factBank": {
+      "label": "使用事实库",
+      "description": "当适合此职位时，从事实库中引入更合适的职位名称、真实的补充要点和技能。显示哪些职位仍由主简历决定。",
+      "manage": "管理事实库",
+      "usage": "事实库：更改了 {titles} 个职位名称 · 使用了 {offered} 条补充要点中的 {used} 条 · 添加了 {skills} 项技能"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "无法移动该申请。",
       "deleteFailed": "无法删除该申请。"
     }
+  },
+  "factBank": {
+    "title": "事实库",
+    "subtitle": "关于你工作经历的所有真实信息，集中在一处",
+    "explainer": "把你经历的每个版本都放在这里：来自旧简历和笔记的职位名称和要点。定制简历时，显示哪些职位和项目由主简历决定。事实库可以换上更合适的职位名称，为这些职位提供真实的补充要点，并添加职位描述要求的技能。只存在于事实库中的职位不会被添加。",
+    "enabledLabel": "定制时使用",
+    "enabledDescription": "决定定制页面上的事实库开关是否默认打开。你仍可以针对每个职位更改。",
+    "import": {
+      "title": "添加事实",
+      "fromResume": "来自应用中的简历",
+      "fromResumeDescription": "将其职位名称、要点、项目和技能复制到事实库。已在库中的事实会被跳过。",
+      "selectResume": "简历",
+      "importButton": "添加到事实库",
+      "noResumes": "还没有就绪的简历。请先在仪表板上传一份。",
+      "fromFile": "来自文件",
+      "fromFileDescription": "上传一份旧简历（PDF 或 DOCX）。AI 会读取它并将其中的事实添加到库中。",
+      "needsProvider": "请先在设置中配置 AI 提供商，才能读取文件。",
+      "agentModeHint": "在代理模式下，请让你的代理添加该文件：它会读取文件并调用 add_to_fact_bank。",
+      "chooseFile": "选择文件",
+      "working": "正在添加事实...",
+      "added": "已添加 {experiences} 个职位、{versions} 个版本、{bullets} 条要点、{projects} 个项目和 {skills} 项技能。"
+    },
+    "errors": {
+      "loadFailed": "无法加载事实库。请确认后端正在运行，然后重新加载页面。",
+      "saveFailed": "无法保存事实库。请重试。",
+      "importFailed": "无法添加这些事实。请重试。"
+    },
+    "experiences": {
+      "title": "工作经历",
+      "add": "添加职位",
+      "empty": "还没有职位。添加一个，或在上方从简历添加事实。",
+      "company": "公司",
+      "years": "时间",
+      "location": "地点",
+      "remove": "删除职位",
+      "versionsLabel": "此职位的版本",
+      "versionTitle": "职位名称",
+      "versionSource": "来源：{source}",
+      "bulletsLabel": "要点，每行一条",
+      "addVersion": "添加版本",
+      "removeVersion": "删除版本"
+    },
+    "projects": {
+      "title": "项目",
+      "add": "添加项目",
+      "empty": "还没有项目。",
+      "name": "项目名称",
+      "role": "你的角色",
+      "remove": "删除项目"
+    },
+    "skills": {
+      "title": "技能",
+      "label": "技能，每行一项",
+      "description": "仅当职位描述要求时，才会添加到定制简历中。"
+    },
+    "summary": "{experiences} 个职位 · {versions} 个版本 · {bullets} 条要点 · {skills} 项技能",
+    "unsaved": "有未保存的更改",
+    "save": "保存",
+    "saving": "正在保存...",
+    "saved": "事实库已保存"
   },
   "interviewPrep": {
     "title": "面试准备",

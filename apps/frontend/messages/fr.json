@@ -63,6 +63,7 @@
     "backToDashboard": "Retour au tableau de bord",
     "goToSettings": "Accéder aux paramètres",
     "applicationTracker": "Suivi des candidatures",
+    "factBank": "Banque de faits",
     "queue": "File d'adaptation"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "Impossible d'appliquer les mots-clés. Veuillez réessayer.",
       "scoreChange": "Score ATS {before} → {after}",
       "limitReached": "Vous pouvez ajouter jusqu'à {max} mots-clés à un CV."
+    },
+    "factBank": {
+      "label": "Utiliser la banque de faits",
+      "description": "Reprend des intitulés mieux adaptés, des puces véridiques supplémentaires et des compétences de votre banque de faits lorsqu'ils conviennent à ce poste. Votre CV principal décide toujours des postes affichés.",
+      "manage": "Gérer la banque de faits",
+      "usage": "Banque de faits. Intitulés changés : {titles} · Puces supplémentaires utilisées : {used} sur {offered} · Compétences ajoutées : {skills}"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "Impossible de déplacer la candidature.",
       "deleteFailed": "Impossible de supprimer la ou les candidatures."
     }
+  },
+  "factBank": {
+    "title": "Banque de faits",
+    "subtitle": "Tous les faits véridiques de votre parcours, au même endroit",
+    "explainer": "Rassemblez ici toutes les versions de votre expérience : intitulés et puces d'anciens CV et de notes. Lors de l'adaptation, votre CV principal décide des postes et projets affichés. La banque de faits peut proposer un intitulé mieux adapté, des puces véridiques supplémentaires pour ces postes et des compétences demandées par l'offre. Les postes présents uniquement dans la banque ne sont jamais ajoutés.",
+    "enabledLabel": "Utiliser lors de l'adaptation",
+    "enabledDescription": "Détermine si l'interrupteur de la banque de faits est activé au départ sur la page Adapter. Vous pouvez le changer pour chaque offre.",
+    "import": {
+      "title": "Ajouter des faits",
+      "fromResume": "Depuis un CV de l'application",
+      "fromResumeDescription": "Copie ses intitulés, puces, projets et compétences dans la banque. Les faits déjà présents sont ignorés.",
+      "selectResume": "CV",
+      "importButton": "Ajouter à la banque de faits",
+      "noResumes": "Aucun CV prêt pour l'instant. Importez-en un depuis le tableau de bord.",
+      "fromFile": "Depuis un fichier",
+      "fromFileDescription": "Importez un ancien CV (PDF ou DOCX). L'IA le lit et ajoute ses faits à la banque.",
+      "needsProvider": "Configurez un fournisseur d'IA dans les Paramètres pour lire des fichiers.",
+      "agentModeHint": "En mode agent, demandez à votre agent d'ajouter le fichier : il le lit et appelle add_to_fact_bank.",
+      "chooseFile": "Choisir un fichier",
+      "working": "Ajout des faits...",
+      "added": "Ajouté à la banque. Postes : {experiences} · Versions : {versions} · Puces : {bullets} · Projets : {projects} · Compétences : {skills}"
+    },
+    "errors": {
+      "loadFailed": "Impossible de charger la banque de faits. Vérifiez que le backend fonctionne, puis rechargez la page.",
+      "saveFailed": "Impossible d'enregistrer la banque de faits. Veuillez réessayer.",
+      "importFailed": "Impossible d'ajouter ces faits. Veuillez réessayer."
+    },
+    "experiences": {
+      "title": "Expérience",
+      "add": "Ajouter un poste",
+      "empty": "Aucun poste pour l'instant. Ajoutez-en un, ou ajoutez les faits d'un CV ci-dessus.",
+      "company": "Entreprise",
+      "years": "Dates",
+      "location": "Lieu",
+      "remove": "Supprimer le poste",
+      "versionsLabel": "Versions de ce poste",
+      "versionTitle": "Intitulé du poste",
+      "versionSource": "Source : {source}",
+      "bulletsLabel": "Puces, une par ligne",
+      "addVersion": "Ajouter une version",
+      "removeVersion": "Supprimer la version"
+    },
+    "projects": {
+      "title": "Projets",
+      "add": "Ajouter un projet",
+      "empty": "Aucun projet pour l'instant.",
+      "name": "Nom du projet",
+      "role": "Votre rôle",
+      "remove": "Supprimer le projet"
+    },
+    "skills": {
+      "title": "Compétences",
+      "label": "Compétences, une par ligne",
+      "description": "Ajoutées à un CV adapté uniquement quand l'offre les demande."
+    },
+    "summary": "Postes : {experiences} · Versions : {versions} · Puces : {bullets} · Compétences : {skills}",
+    "unsaved": "Modifications non enregistrées",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Banque de faits enregistrée"
   },
   "interviewPrep": {
     "title": "Préparation à l'entretien",

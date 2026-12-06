@@ -15,7 +15,7 @@ Stack: FastAPI 0.162 · Python **3.14+** · Pydantic v2 / pydantic-settings · S
 | Settings | Env vars via `pydantic-settings`; `settings` singleton; API keys read from the encrypted `api_keys` table of the selected database (SQLite or PostgreSQL) | `app/config.py` |
 | Crypto | Fernet encrypt/decrypt for API keys at rest (`data/.secret_key`, `chmod 600`, gitignored) | `app/crypto.py` |
 | Config cache | Shared, TTL-cached (5 min) read of `data/config.json`; `get_content_language()` | `app/config_cache.py` |
-| Database | Async SQLAlchemy facade (SQLite default, PostgreSQL via `DATABASE_URL`); tables `resumes`/`jobs`/`improvements`/`applications`/`api_keys`; returns plain dicts; global `db` singleton | `app/database.py`, `app/models.py`, `app/db_engine.py`, `app/db_url.py` · [postgres-backend.md](../../docs/agent/features/postgres-backend.md) |
+| Database | Async SQLAlchemy facade (SQLite default, PostgreSQL via `DATABASE_URL`); tables `resumes`/`jobs`/`improvements`/`applications`/`api_keys`/`fact_bank`; returns plain dicts; global `db` singleton | `app/database.py`, `app/models.py`, `app/db_engine.py`, `app/db_url.py` · [postgres-backend.md](../../docs/agent/features/postgres-backend.md) |
 | Tracker | Kanban application-tracker endpoints | `app/routers/applications.py`, `app/schemas/applications.py` |
 | LLM | LiteLLM wrapper: Router, retries, JSON extraction, timeouts, provider quirks | `app/llm.py` |
 | PDF | Headless Chromium render of frontend `/print/*` pages; lazy browser init | `app/pdf.py` |
@@ -24,6 +24,7 @@ Stack: FastAPI 0.162 · Python **3.14+** · Pydantic v2 / pydantic-settings · S
 | Prompts | All LLM prompt templates + placeholder validation | `app/prompts/*.py` |
 | Schemas | Pydantic request/response + `ResumeData` models | `app/schemas/*.py` |
 | MCP server | stdio MCP tools; the agent is the LLM, no LLM calls here | `app/mcp_server/*.py` · [mcp-server.md](../../docs/agent/features/mcp-server.md) |
+| Fact bank | Extra true facts (role versions, bullets, projects, skills) that widen the master when tailoring | `app/services/fact_bank.py`, `app/routers/fact_bank.py`, `app/schemas/fact_bank.py` · [fact-bank.md](../../docs/fact-bank.md) |
 | ATS parse-check | Deterministic parseability checks + round trip (no LLM) | `app/services/ats_parse/`, `app/routers/ats.py` · [ats-parse-check.md](../../docs/agent/features/ats-parse-check.md) |
 
 `data/` holds `resume_matcher.db` (SQLite; primary store), `config.json` (non-secret config), `.secret_key` (Fernet secret for encrypted API keys), an `uploads/` dir, and possibly a legacy `database.json` (TinyDB — imported into SQLite on first startup, then renamed `database.json.migrated`). `.gitignore` ignores `*.db*`, `data/*.json`, and `data/.secret_key` (DB + config + secret never get committed), but **`uploads/` is NOT git-ignored** — don't commit user uploads. `db.reset_database()` truncates the document tables + `applications` (preserving `api_keys`) and wipes `uploads/`.
@@ -34,6 +35,7 @@ Stack: FastAPI 0.162 · Python **3.14+** · Pydantic v2 / pydantic-settings · S
 - `resumes.py` — the biggest router: `/resumes/upload`, `GET /resumes`, `/resumes/list`, `/resumes/improve` + `/improve/preview` + `/improve/confirm`, `PATCH /resumes/{id}`, `/{id}/pdf`, `/{id}/retry-processing`, cover-letter/outreach/title PATCH + on-demand generate, `/{id}/job-description`, `/{id}/cover-letter/pdf`.
 - `jobs.py` — `/jobs/upload` (batch JD text → job_ids), `GET /jobs/{id}`.
 - `applications.py` — tracker card CRUD (`/applications`, `/applications/{id}`, `/bulk`, `/bulk-delete`) on the plain router, plus `POST /applications/{id}/follow-up` on `ai_router` (`AIOperationRoute`: 504 on timeout, 422 on oversized input). It drafts a follow-up email from the card's job, resume, company, role and days since applying, and saves nothing.
+- `fact_bank.py` — `GET`/`PUT /fact-bank`, `POST /fact-bank/merge`, `POST /fact-bank/import-resume/{id}` on the plain router; `POST /fact-bank/import-file` (AI parse) on `ai_router`. `/resumes/improve/preview` takes `use_fact_bank` (`None` follows the bank's `enabled` flag) and returns `data.fact_bank` usage. See [fact-bank.md](../../docs/fact-bank.md).
 - `ats.py` — `POST /ats/parse-check` (upload), `POST /resumes/{id}/parse-check` (own render + round trip).
 - `enrichment.py` — `/enrichment/analyze/{id}`, `/enhance`, `/apply/{id}`, `/regenerate`, `/apply-regenerated/{id}`.
 - `writing.py` — `POST /writing/check` (code-rule writing score, no LLM), `POST /writing/improve` (critique-and-rewrite on unsaved Builder data; saves nothing). `resumes.py` also has `GET /resumes/improve/progress/{id}` (SSE stages of a run started with that `progress_id`) and `POST /resumes/improve/apply-keywords` (forces chosen job keywords into a preview; returns a new preview).

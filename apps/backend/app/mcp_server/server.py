@@ -30,7 +30,10 @@ Typical flow:
 extract_document_text -> get_resume_schema -> create_master_resume.
 2. add_job with the job description and the keywords you extracted from it.
 3. Write tailored resume_data from the source resume. Keep personalInfo, \
-employers, dates and entry counts; never invent metrics or skills.
+employers, dates and entry counts; never invent metrics or skills. If \
+get_fact_bank has entries, start instead from get_fact_bank_source (the master \
+widened with the user's fact bank for this job) and pass use_fact_bank true \
+when validating or saving. add_to_fact_bank folds another resume into the bank.
 4. tailor_and_verify with the source, job, resume_data and print_settings. It \
 validates, saves, renders once, parse-checks and scores. If saved is false, fix \
 the violations and call it again.

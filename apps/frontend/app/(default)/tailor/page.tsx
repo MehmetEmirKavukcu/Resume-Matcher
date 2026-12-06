@@ -41,6 +41,8 @@ import {
 } from '@/lib/utils/tailor-length-settings';
 import { DEFAULT_TEMPLATE_SETTINGS, type TemplateType } from '@/lib/types/template-settings';
 import { fetchPromptConfig, type PromptOption } from '@/lib/api/config';
+import { fetchFactBank, isFactBankEmpty } from '@/lib/api/fact-bank';
+import { ToggleSwitch } from '@/components/ui/toggle-switch';
 import { getPreviewErrorMessage } from '@/lib/utils/preview-error';
 import { Dropdown } from '@/components/ui/dropdown';
 import { useStatusCache } from '@/lib/context/status-cache';
@@ -78,6 +80,9 @@ export default function TailorPage() {
   const previewSourceIdRef = useRef<string | null>(null);
   const [promptOptions, setPromptOptions] = useState<PromptOption[]>([]);
   const [selectedPromptId, setSelectedPromptId] = useState('keywords');
+  // Fact bank: the switch shows only when the bank has something in it.
+  const [factBankHasContent, setFactBankHasContent] = useState(false);
+  const [useFactBank, setUseFactBank] = useState(true);
   const [promptLoading, setPromptLoading] = useState(false);
   const hasUserSelectedPrompt = useRef(false);
   const missingDiffConfirmInFlight = useRef(false);
@@ -109,6 +114,23 @@ export default function TailorPage() {
   const [missingDiffResult, setMissingDiffResult] = useState<ImprovedResult | null>(null);
   // Page limit / bullet cap for tailoring; loaded from storage after mount.
   const [tailorLength, setTailorLength] = useState<TailorLengthSettings>(DEFAULT_TAILOR_LENGTH);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const state = await fetchFactBank();
+        if (cancelled) return;
+        setFactBankHasContent(!isFactBankEmpty(state.fact_bank));
+        setUseFactBank(state.enabled);
+      } catch (err) {
+        console.error('Failed to load the fact bank', err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     setTailorLength(readTailorLength());
@@ -339,6 +361,7 @@ export default function TailorPage() {
       const result = await previewImproveResume(resumeId, jobId, selectedPromptId, {
         ...buildPreviewLengthOptions(tailorLength, toPageFitSettings(templateSettings, locale)),
         progressId,
+        ...(factBankHasContent ? { useFactBank } : {}),
       });
       if (!isCurrent(token)) return;
 
@@ -746,6 +769,21 @@ export default function TailorPage() {
             />
           </div>
 
+          {factBankHasContent && (
+            <div className="space-y-2">
+              <ToggleSwitch
+                checked={useFactBank}
+                onCheckedChange={setUseFactBank}
+                label={t('tailor.factBank.label')}
+                description={t('tailor.factBank.description')}
+                disabled={isLoading}
+              />
+              <Link href="/fact-bank" className={buttonClass({ variant: 'link', size: 'sm' })}>
+                {t('tailor.factBank.manage')}
+              </Link>
+            </div>
+          )}
+
           <div className="space-y-2">
             <Label htmlFor="job-description">{t('tailor.pasteJobDescription')}</Label>
             <div className="relative">
@@ -842,6 +880,7 @@ export default function TailorPage() {
           detailedChanges={pendingResult?.data?.detailed_changes}
           errorMessage={diffConfirmError ?? undefined}
           selectionSummary={pendingResult?.data?.bullet_selection}
+          factBankUsage={pendingResult?.data?.fact_bank}
           heavyMode={selectedPromptId === 'heavy'}
           actionsDisabled={keywordBusy}
           placements={pendingResult?.data?.keyword_placements}

@@ -68,6 +68,9 @@ EXPECTED_TOOLS = {
     "export_resume_pdf",
     "create_application",
     "update_application",
+    "get_fact_bank",
+    "get_fact_bank_source",
+    "add_to_fact_bank",
 }
 
 

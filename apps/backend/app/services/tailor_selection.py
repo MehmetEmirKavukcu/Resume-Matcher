@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from time import monotonic
 from typing import Any
@@ -10,6 +11,7 @@ from app.ai_budget import AIOperationDeadlineExceeded, remaining_timeout
 from app.schemas.models import BulletSelectionSummary, PageFitSettings
 from app.services.bullet_scoring import score_bullets
 from app.services.bullet_selector import (
+    EntryKey,
     PageFitStatus,
     PageMeasureError,
     count_bullets,
@@ -54,9 +56,10 @@ async def run_bullet_selection(
     max_per_entry: int | None,
     page_fit: PageFitSettings | None,
     max_pages: int = 1,
+    entry_caps: Mapping[EntryKey, int] | None = None,
 ) -> SelectionOutcome:
     scores, scoring = await score_bullets(source_data, job_description, job_keywords)
-    selection = select_bullets(source_data, scores, max_per_entry)
+    selection = select_bullets(source_data, scores, max_per_entry, entry_caps)
     warnings: list[str] = []
     if scoring == "keyword_fallback":
         warnings.append(BULLET_SCORING_FALLBACK_WARNING)

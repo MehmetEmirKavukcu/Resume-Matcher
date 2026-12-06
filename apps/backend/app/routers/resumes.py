@@ -83,6 +83,12 @@ from app.services.cover_letter import (
     generate_outreach_message,
     generate_resume_title,
 )
+from app.services.fact_bank import (
+    FactBankAugmentation,
+    augment_with_fact_bank,
+    count_bank_bullets_used,
+    is_bank_empty,
+)
 from app.services.improver import (
     MONTH_PATTERN,
     apply_diffs,
@@ -329,6 +335,18 @@ def _get_original_resume_data(resume: dict[str, Any]) -> dict[str, Any] | None:
         except json.JSONDecodeError as e:
             logger.warning("Skipping resume diff due to JSON parse failure: %s", e)
     return original_data
+
+
+async def _fact_bank_for_request(use_fact_bank: bool | None) -> dict[str, Any] | None:
+    """The fact bank to tailor with, or None (not wanted, or empty).
+
+    ``use_fact_bank=None`` follows the bank's own default (its ``enabled`` flag).
+    """
+    stored = await db.get_fact_bank()
+    wanted = stored["enabled"] if use_fact_bank is None else use_fact_bank
+    if not wanted or is_bank_empty(stored["data"]):
+        return None
+    return stored["data"]
 
 
 async def _grounding_master_data(resume: dict[str, Any]) -> dict[str, Any] | None:
@@ -1048,6 +1066,12 @@ async def upload_resume(
     Converts the file to Markdown and stores it in the database.
     Optionally parses to structured JSON if LLM is configured.
     """
+    markdown_content = await convert_upload_to_markdown(file)
+    return await _store_uploaded_resume(request, file, markdown_content)
+
+
+async def convert_upload_to_markdown(file: UploadFile) -> str:
+    """Check an uploaded PDF/DOCX and convert it to Markdown (HTTP errors on failure)."""
     _validate_upload_type(file)
 
     content = await _read_upload_content(file)
@@ -1105,7 +1129,12 @@ async def upload_resume(
                 "with selectable text, or run OCR first."
             ),
         )
+    return markdown_content
 
+
+async def _store_uploaded_resume(
+    request: Request, file: UploadFile, markdown_content: str
+) -> ResumeUploadResponse:
     # Store in database first with "processing" status (atomic master assignment)
     # original_markdown is preserved permanently for date reference even after
     # builder saves overwrite `content` with JSON.
@@ -1400,8 +1429,23 @@ async def _improve_preview_flow(
 
     source_content = resume["content"]
     bullet_selection = None
+    fact_bank = await _fact_bank_for_request(request.use_fact_bank)
+    augmentation: FactBankAugmentation | None = None
+    if original_resume_data and fact_bank is not None:
+        widened = augment_with_fact_bank(
+            original_resume_data, fact_bank, job["content"], job_keywords
+        )
+        if widened.changed:
+            # Bank facts join the source, so every check below treats them as
+            # grounded, exactly like the master's own facts.
+            augmentation = widened
+            original_resume_data = widened.data
+            source_content = json.dumps(original_resume_data, ensure_ascii=False)
+    entry_caps = augmentation.entry_caps if augmentation is not None else {}
     if original_resume_data and (
-        request.max_bullets_per_entry is not None or request.page_fit is not None
+        request.max_bullets_per_entry is not None
+        or request.page_fit is not None
+        or entry_caps
     ):
         progress["stage"] = "select_bullets"
         selection = await run_bullet_selection(
@@ -1411,6 +1455,7 @@ async def _improve_preview_flow(
             max_per_entry=request.max_bullets_per_entry,
             page_fit=request.page_fit,
             max_pages=request.max_pages,
+            entry_caps=entry_caps,
         )
         # The condensed, fitted source replaces the full master for every
         # downstream step so preservation contracts hold at confirm time.
@@ -1418,6 +1463,10 @@ async def _improve_preview_flow(
         source_content = json.dumps(original_resume_data, ensure_ascii=False)
         bullet_selection = selection.summary
         response_warnings.extend(selection.warnings)
+    if augmentation is not None and original_resume_data:
+        augmentation.usage.bullets_used = count_bank_bullets_used(
+            augmentation, original_resume_data
+        )
     # Rewriting must not add bullets to the entries whose bullet set was chosen.
     fixed_row_sections = SELECTABLE_SECTIONS if bullet_selection is not None else ()
 
@@ -1539,6 +1588,11 @@ async def _improve_preview_flow(
     try:
         # Get master resume for alignment validation
         master_data = await _grounding_master_data(resume)
+        if master_data and augmentation is not None:
+            # The bank's facts are as true as the master's.
+            master_data = augment_with_fact_bank(
+                master_data, fact_bank, job["content"], job_keywords
+            ).data
         if master_data:
             initial_match = calculate_keyword_match(improved_data, job_keywords)
             refinement_attempted = True
@@ -1619,7 +1673,11 @@ async def _improve_preview_flow(
         prompt_id=prompt_id,
         ttl_seconds=settings.preview_ttl_seconds,
         improvements=improvements,
-        source_data=original_resume_data if bullet_selection is not None else None,
+        source_data=(
+            original_resume_data
+            if bullet_selection is not None or augmentation is not None
+            else None
+        ),
     )
     progress["stage"] = "calculate_diff"
     diff_summary, detailed_changes, diff_error = _calculate_diff_from_resume(
@@ -1663,6 +1721,7 @@ async def _improve_preview_flow(
                 refinement_successful,
             ),
             bullet_selection=bullet_selection,
+            fact_bank=augmentation.usage if augmentation is not None else None,
             writing=finalized_writing_report(
                 writing, improved_data, language, original_resume_data
             ),

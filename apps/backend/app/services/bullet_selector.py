@@ -6,7 +6,7 @@ decision in this module is deterministic and unit-tested.
 
 import copy
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -16,6 +16,7 @@ SELECTABLE_SECTIONS: tuple[str, ...] = ("workExperience", "personalProjects")
 MAX_FIT_RENDERS = 6
 
 BulletKey = tuple[str, int, int]  # (section, entry_index, bullet_index)
+EntryKey = tuple[str, int]  # (section, entry_index)
 PageFitStatus = Literal["fits", "trimmed", "over", "unavailable", "skipped"]
 
 
@@ -84,15 +85,30 @@ def _keep_rows(entry: dict[str, Any], keep: list[int]) -> None:
         ]
 
 
+def _entry_cap(
+    max_per_entry: int | None,
+    entry_caps: Mapping[EntryKey, int] | None,
+    key: EntryKey,
+) -> int | None:
+    """The tighter of the global cap and this entry's own cap (None = no cap)."""
+    caps = [
+        cap for cap in (max_per_entry, (entry_caps or {}).get(key)) if cap is not None
+    ]
+    return min(caps) if caps else None
+
+
 def select_bullets(
     data: dict[str, Any],
     scores: dict[BulletKey, float],
     max_per_entry: int | None,
+    entry_caps: Mapping[EntryKey, int] | None = None,
 ) -> BulletSelection:
     """Keep the top-N bullets per entry by (score desc, index asc), in original order.
 
     ``max_per_entry=None`` keeps every bullet (scores are still carried over for
-    page fitting).
+    page fitting). ``entry_caps`` caps single entries by (section, entry_index),
+    e.g. a role whose candidate pool the fact bank widened keeps the master's
+    bullet count; the tighter of the two caps wins.
     """
     result = copy.deepcopy(data)
     new_scores: dict[BulletKey, float] = {}
@@ -105,7 +121,8 @@ def select_bullets(
                 range(len(description)),
                 key=lambda i: (-scores.get((section, entry_index, i), 0.0), i),
             )
-            keep = sorted(ranked[:max_per_entry])
+            cap = _entry_cap(max_per_entry, entry_caps, (section, entry_index))
+            keep = sorted(ranked[:cap])
             if len(keep) < len(description):
                 _keep_rows(entry, keep)
             for new_index, old_index in enumerate(keep):

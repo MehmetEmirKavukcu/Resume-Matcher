@@ -265,6 +265,8 @@ export async function previewImproveResume(
     maxPages?: number;
     /** Id to follow the live stages with subscribeToProgress. */
     progressId?: string;
+    /** Draw on the fact bank; omitted = the bank's own default. */
+    useFactBank?: boolean;
   }
 ): Promise<ImprovedResult> {
   return postImprove('/resumes/improve/preview', {
@@ -277,6 +279,7 @@ export async function previewImproveResume(
       : {}),
     ...(options?.pageFit !== undefined ? { page_fit: options.pageFit } : {}),
     ...(options?.maxPages !== undefined ? { max_pages: options.maxPages } : {}),
+    ...(options?.useFactBank !== undefined ? { use_fact_bank: options.useFactBank } : {}),
   });
 }
 

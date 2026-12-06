@@ -63,6 +63,7 @@
     "backToDashboard": "대시보드로 돌아가기",
     "goToSettings": "설정으로 이동",
     "applicationTracker": "지원 현황 트래커",
+    "factBank": "팩트 뱅크",
     "queue": "맞춤화 대기열"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "키워드를 반영하지 못했습니다. 다시 시도해 주세요.",
       "scoreChange": "ATS 점수 {before} → {after}",
       "limitReached": "이력서 하나에 키워드를 최대 {max}개까지 추가할 수 있습니다."
+    },
+    "factBank": {
+      "label": "팩트 뱅크 사용",
+      "description": "이 채용에 맞을 때 팩트 뱅크에서 더 적합한 직함, 사실에 근거한 추가 항목, 기술을 가져옵니다. 어떤 경력이 들어갈지는 여전히 마스터 이력서가 정합니다.",
+      "manage": "팩트 뱅크 관리",
+      "usage": "팩트 뱅크: 직함 {titles}개 변경 · 추가 항목 {offered}개 중 {used}개 사용 · 기술 {skills}개 추가"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "지원 항목을 이동할 수 없습니다.",
       "deleteFailed": "지원 항목을 삭제할 수 없습니다."
     }
+  },
+  "factBank": {
+    "title": "팩트 뱅크",
+    "subtitle": "경력에 관한 모든 사실을 한곳에",
+    "explainer": "예전 이력서와 메모에서 직함과 항목 등 경력의 모든 버전을 이곳에 모아 두세요. 맞춤화할 때 어떤 경력과 프로젝트가 들어갈지는 마스터 이력서가 정합니다. 팩트 뱅크는 더 적합한 직함으로 바꾸고, 해당 경력에 사실에 근거한 추가 항목을 제안하며, 채용 공고가 요구하는 기술을 추가할 수 있습니다. 팩트 뱅크에만 있는 경력은 추가되지 않습니다.",
+    "enabledLabel": "맞춤화할 때 사용",
+    "enabledDescription": "맞춤화 페이지의 팩트 뱅크 스위치가 켜진 상태로 시작할지 정합니다. 채용마다 바꿀 수 있습니다.",
+    "import": {
+      "title": "사실 추가",
+      "fromResume": "앱의 이력서에서",
+      "fromResumeDescription": "직함, 항목, 프로젝트, 기술을 뱅크로 복사합니다. 이미 있는 사실은 건너뜁니다.",
+      "selectResume": "이력서",
+      "importButton": "팩트 뱅크에 추가",
+      "noResumes": "준비된 이력서가 아직 없습니다. 먼저 대시보드에서 업로드하세요.",
+      "fromFile": "파일에서",
+      "fromFileDescription": "예전 이력서(PDF 또는 DOCX)를 업로드하세요. AI가 읽고 사실을 뱅크에 추가합니다.",
+      "needsProvider": "파일을 읽으려면 설정에서 AI 제공자를 설정하세요.",
+      "agentModeHint": "에이전트 모드에서는 에이전트에게 파일 추가를 요청하세요. 에이전트가 파일을 읽고 add_to_fact_bank를 호출합니다.",
+      "chooseFile": "파일 선택",
+      "working": "사실 추가 중...",
+      "added": "경력 {experiences}개, 버전 {versions}개, 항목 {bullets}개, 프로젝트 {projects}개, 기술 {skills}개를 추가했습니다."
+    },
+    "errors": {
+      "loadFailed": "팩트 뱅크를 불러오지 못했습니다. 백엔드가 실행 중인지 확인한 뒤 페이지를 새로 고치세요.",
+      "saveFailed": "팩트 뱅크를 저장하지 못했습니다. 다시 시도하세요.",
+      "importFailed": "이 사실들을 추가하지 못했습니다. 다시 시도하세요."
+    },
+    "experiences": {
+      "title": "경력",
+      "add": "경력 추가",
+      "empty": "아직 경력이 없습니다. 하나를 추가하거나 위에서 이력서의 사실을 추가하세요.",
+      "company": "회사",
+      "years": "기간",
+      "location": "위치",
+      "remove": "경력 삭제",
+      "versionsLabel": "이 경력의 버전",
+      "versionTitle": "직함",
+      "versionSource": "출처: {source}",
+      "bulletsLabel": "항목, 한 줄에 하나씩",
+      "addVersion": "버전 추가",
+      "removeVersion": "버전 삭제"
+    },
+    "projects": {
+      "title": "프로젝트",
+      "add": "프로젝트 추가",
+      "empty": "아직 프로젝트가 없습니다.",
+      "name": "프로젝트 이름",
+      "role": "나의 역할",
+      "remove": "프로젝트 삭제"
+    },
+    "skills": {
+      "title": "기술",
+      "label": "기술, 한 줄에 하나씩",
+      "description": "채용 공고가 요구할 때만 맞춤 이력서에 추가됩니다."
+    },
+    "summary": "경력 {experiences}개 · 버전 {versions}개 · 항목 {bullets}개 · 기술 {skills}개",
+    "unsaved": "저장되지 않은 변경 사항",
+    "save": "저장",
+    "saving": "저장 중...",
+    "saved": "팩트 뱅크를 저장했습니다"
   },
   "interviewPrep": {
     "title": "면접 준비",

@@ -27,6 +27,7 @@ from app.routers.resumes import (
 from app.schemas import ResumeData, normalize_resume_data
 from app.schemas.models import PageFitSettings
 from app.services.ats import compute_ats_score
+from app.services.fact_bank import build_fact_bank_source
 from app.services.improver import generate_improvements
 from app.services.page_fit import print_margins, resume_print_url
 from app.services.refiner import analyze_keyword_gaps, calculate_keyword_match
@@ -111,6 +112,23 @@ def require_structured(resume: dict[str, Any]) -> dict[str, Any]:
             "get_resume, then save structured data with update_resume."
         )
     return data
+
+
+async def tailoring_source(
+    source: dict[str, Any], job: dict[str, Any] | None, use_fact_bank: bool
+) -> dict[str, Any]:
+    """What a tailored resume is checked against: the source, or with the fact bank
+    the source widened for this job (exactly what get_fact_bank_source returns)."""
+    data = require_structured(source)
+    if not use_fact_bank:
+        return data
+    if job is None:
+        raise ToolError("use_fact_bank needs the job_id the resume was tailored for.")
+    stored = await db.get_fact_bank()
+    widened, _usage = build_fact_bank_source(
+        data, stored["data"], job["content"], _cached_job_keywords(job) or {}
+    )
+    return widened
 
 
 def require_valid_structured(resume: dict[str, Any]) -> dict[str, Any]:

@@ -63,6 +63,7 @@
     "backToDashboard": "Voltar ao Painel",
     "goToSettings": "Ir para Configurações",
     "applicationTracker": "Acompanhamento de candidaturas",
+    "factBank": "Banco de fatos",
     "queue": "Fila de personalização"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "Não foi possível aplicar as palavras-chave. Tente novamente.",
       "scoreChange": "Pontuação ATS {before} → {after}",
       "limitReached": "Você pode adicionar até {max} palavras-chave a um currículo."
+    },
+    "factBank": {
+      "label": "Usar o banco de fatos",
+      "description": "Traz títulos mais adequados, tópicos verdadeiros extras e habilidades do seu banco de fatos quando combinam com esta vaga. Seu currículo mestre continua decidindo quais cargos aparecem.",
+      "manage": "Gerenciar o banco de fatos",
+      "usage": "Banco de fatos. Títulos alterados: {titles} · Tópicos extras usados: {used} de {offered} · Habilidades adicionadas: {skills}"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "Não foi possível mover a candidatura.",
       "deleteFailed": "Não foi possível excluir a(s) candidatura(s)."
     }
+  },
+  "factBank": {
+    "title": "Banco de fatos",
+    "subtitle": "Todos os fatos verdadeiros da sua trajetória, em um só lugar",
+    "explainer": "Guarde aqui todas as versões da sua experiência: títulos e tópicos de currículos e anotações antigos. Ao adaptar, seu currículo mestre decide quais cargos e projetos aparecem. O banco de fatos pode trocar por um título mais adequado, oferecer tópicos verdadeiros extras para esses cargos e adicionar habilidades que a vaga pede. Cargos que estão só no banco de fatos nunca são adicionados.",
+    "enabledLabel": "Usar ao adaptar",
+    "enabledDescription": "Define se a chave do banco de fatos na página Adaptar começa ligada. Você ainda pode mudá-la para cada vaga.",
+    "import": {
+      "title": "Adicionar fatos",
+      "fromResume": "De um currículo no app",
+      "fromResumeDescription": "Copia títulos, tópicos, projetos e habilidades para o banco. Fatos que já estão no banco são ignorados.",
+      "selectResume": "Currículo",
+      "importButton": "Adicionar ao banco de fatos",
+      "noResumes": "Ainda não há currículos prontos. Envie um no painel primeiro.",
+      "fromFile": "De um arquivo",
+      "fromFileDescription": "Envie um currículo antigo (PDF ou DOCX). A IA o lê e adiciona os fatos ao banco.",
+      "needsProvider": "Configure um provedor de IA em Configurações para ler arquivos.",
+      "agentModeHint": "No modo agente, peça ao seu agente para adicionar o arquivo: ele o lê e chama add_to_fact_bank.",
+      "chooseFile": "Escolher arquivo",
+      "working": "Adicionando fatos...",
+      "added": "Adicionado ao banco. Cargos: {experiences} · Versões: {versions} · Tópicos: {bullets} · Projetos: {projects} · Habilidades: {skills}"
+    },
+    "errors": {
+      "loadFailed": "Não foi possível carregar o banco de fatos. Verifique se o backend está rodando e recarregue a página.",
+      "saveFailed": "Não foi possível salvar o banco de fatos. Tente novamente.",
+      "importFailed": "Não foi possível adicionar esses fatos. Tente novamente."
+    },
+    "experiences": {
+      "title": "Experiência",
+      "add": "Adicionar cargo",
+      "empty": "Ainda não há cargos. Adicione um ou adicione fatos de um currículo acima.",
+      "company": "Empresa",
+      "years": "Datas",
+      "location": "Local",
+      "remove": "Remover cargo",
+      "versionsLabel": "Versões deste cargo",
+      "versionTitle": "Título do cargo",
+      "versionSource": "Origem: {source}",
+      "bulletsLabel": "Tópicos, um por linha",
+      "addVersion": "Adicionar versão",
+      "removeVersion": "Remover versão"
+    },
+    "projects": {
+      "title": "Projetos",
+      "add": "Adicionar projeto",
+      "empty": "Ainda não há projetos.",
+      "name": "Nome do projeto",
+      "role": "Sua função",
+      "remove": "Remover projeto"
+    },
+    "skills": {
+      "title": "Habilidades",
+      "label": "Habilidades, uma por linha",
+      "description": "Adicionadas a um currículo adaptado só quando a vaga pede."
+    },
+    "summary": "Cargos: {experiences} · Versões: {versions} · Tópicos: {bullets} · Habilidades: {skills}",
+    "unsaved": "Alterações não salvas",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "saved": "Banco de fatos salvo"
   },
   "interviewPrep": {
     "title": "Preparação para entrevista",

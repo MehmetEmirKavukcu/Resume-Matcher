@@ -21,6 +21,7 @@ import type {
 } from '@/components/common/resume_previewer_context';
 import type { ResumeData } from '@/components/dashboard/resume-component';
 import type { BulletSelectionSummary } from '@/lib/api/resume';
+import type { FactBankUsage } from '@/lib/api/fact-bank';
 import { locatePath, splitByKeywords } from '@/lib/utils/resume-paths';
 
 interface DiffPreviewModalProps {
@@ -33,6 +34,8 @@ interface DiffPreviewModalProps {
   detailedChanges?: ResumeFieldDiff[];
   errorMessage?: string;
   selectionSummary?: BulletSelectionSummary | null;
+  /** What the fact bank added to this preview; null when it was not used. */
+  factBankUsage?: FactBankUsage | null;
   /** The preview came from Heavy rewrite: warn to review every line. */
   heavyMode?: boolean;
   /** Keyword picker shown under the summary (the ATS keyword chips). */
@@ -56,6 +59,7 @@ export function DiffPreviewModal({
   detailedChanges,
   errorMessage,
   selectionSummary,
+  factBankUsage,
   heavyMode = false,
   keywordPanel,
   placements,
@@ -135,6 +139,14 @@ export function DiffPreviewModal({
   };
 
   const selectionLine = selectionSummary ? formatSelectionSummary(selectionSummary, t) : null;
+  const factBankLine = factBankUsage
+    ? t('tailor.factBank.usage', {
+        titles: factBankUsage.titles_changed.length,
+        used: factBankUsage.bullets_used,
+        offered: factBankUsage.bullets_offered,
+        skills: factBankUsage.skills_added.length,
+      })
+    : null;
   const highlighted = placements?.filter((p) => p.paths.length > 0).map((p) => p.keyword) ?? [];
 
   // Group changes by type
@@ -207,6 +219,12 @@ export function DiffPreviewModal({
             {selectionLine && (
               <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">
                 {selectionLine}
+              </p>
+            )}
+
+            {factBankLine && (
+              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-ink-soft">
+                {factBankLine}
               </p>
             )}
 

@@ -63,6 +63,7 @@
     "backToDashboard": "ダッシュボードに戻る",
     "goToSettings": "設定へ",
     "applicationTracker": "応募トラッカー",
+    "factBank": "ファクトバンク",
     "queue": "カスタマイズキュー"
   },
   "dashboard": {
@@ -963,6 +964,12 @@
       "error": "キーワードを反映できませんでした。もう一度お試しください。",
       "scoreChange": "ATSスコア {before} → {after}",
       "limitReached": "1つの履歴書に追加できるキーワードは最大{max}個です。"
+    },
+    "factBank": {
+      "label": "ファクトバンクを使う",
+      "description": "この求人に合う場合、ファクトバンクからより適した役職名、事実に基づく追加の箇条書き、スキルを取り入れます。どの職歴を載せるかは引き続きマスター履歴書が決めます。",
+      "manage": "ファクトバンクを管理",
+      "usage": "ファクトバンク: 役職名 {titles} 件を変更 · 追加の箇条書き {offered} 件中 {used} 件を使用 · スキル {skills} 件を追加"
     }
   },
   "settings": {
@@ -1518,6 +1525,66 @@
       "moveFailed": "応募を移動できませんでした。",
       "deleteFailed": "応募を削除できませんでした。"
     }
+  },
+  "factBank": {
+    "title": "ファクトバンク",
+    "subtitle": "あなたの経歴に関する事実をひとつの場所に",
+    "explainer": "過去の履歴書やメモから、役職名や箇条書きなど経歴のあらゆるバージョンをここに集めます。カスタマイズ時、どの職歴やプロジェクトを載せるかはマスター履歴書が決めます。ファクトバンクは、より適した役職名への差し替え、それらの職歴への事実に基づく追加の箇条書き、求人が求めるスキルの追加を行います。ファクトバンクにしかない職歴が追加されることはありません。",
+    "enabledLabel": "カスタマイズ時に使う",
+    "enabledDescription": "カスタマイズページのファクトバンクのスイッチを最初からオンにするかを決めます。求人ごとに変更できます。",
+    "import": {
+      "title": "事実を追加",
+      "fromResume": "アプリ内の履歴書から",
+      "fromResumeDescription": "役職名、箇条書き、プロジェクト、スキルをバンクにコピーします。すでにある事実はスキップされます。",
+      "selectResume": "履歴書",
+      "importButton": "ファクトバンクに追加",
+      "noResumes": "準備済みの履歴書がまだありません。先にダッシュボードでアップロードしてください。",
+      "fromFile": "ファイルから",
+      "fromFileDescription": "過去の履歴書（PDF または DOCX）をアップロードします。AI が読み取り、事実をバンクに追加します。",
+      "needsProvider": "ファイルを読み取るには、設定で AI プロバイダーを設定してください。",
+      "agentModeHint": "エージェントモードでは、エージェントにファイルの追加を頼んでください。エージェントが読み取り、add_to_fact_bank を呼び出します。",
+      "chooseFile": "ファイルを選択",
+      "working": "事実を追加中...",
+      "added": "職歴 {experiences} 件、バージョン {versions} 件、箇条書き {bullets} 件、プロジェクト {projects} 件、スキル {skills} 件を追加しました。"
+    },
+    "errors": {
+      "loadFailed": "ファクトバンクを読み込めませんでした。バックエンドが動いているか確認し、ページを再読み込みしてください。",
+      "saveFailed": "ファクトバンクを保存できませんでした。もう一度お試しください。",
+      "importFailed": "これらの事実を追加できませんでした。もう一度お試しください。"
+    },
+    "experiences": {
+      "title": "職歴",
+      "add": "職歴を追加",
+      "empty": "職歴はまだありません。追加するか、上で履歴書から事実を追加してください。",
+      "company": "会社",
+      "years": "期間",
+      "location": "所在地",
+      "remove": "職歴を削除",
+      "versionsLabel": "この職歴のバージョン",
+      "versionTitle": "役職名",
+      "versionSource": "出典: {source}",
+      "bulletsLabel": "箇条書き（1 行に 1 つ）",
+      "addVersion": "バージョンを追加",
+      "removeVersion": "バージョンを削除"
+    },
+    "projects": {
+      "title": "プロジェクト",
+      "add": "プロジェクトを追加",
+      "empty": "プロジェクトはまだありません。",
+      "name": "プロジェクト名",
+      "role": "あなたの役割",
+      "remove": "プロジェクトを削除"
+    },
+    "skills": {
+      "title": "スキル",
+      "label": "スキル（1 行に 1 つ）",
+      "description": "求人がそのスキルを求めている場合にのみ、カスタマイズした履歴書に追加されます。"
+    },
+    "summary": "職歴 {experiences} 件 · バージョン {versions} 件 · 箇条書き {bullets} 件 · スキル {skills} 件",
+    "unsaved": "未保存の変更",
+    "save": "保存",
+    "saving": "保存中...",
+    "saved": "ファクトバンクを保存しました"
   },
   "interviewPrep": {
     "title": "面接準備",

@@ -787,6 +787,25 @@ class ImproveResumeRequest(BaseModel):
     max_pages: int = Field(1, ge=1, le=5)
     # Client-chosen id for GET /resumes/improve/progress/{id} (live stages).
     progress_id: str | None = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+    # Draw on the fact bank; None = the bank's own default (its "enabled" flag).
+    use_fact_bank: bool | None = None
+
+
+class FactBankTitleChange(BaseModel):
+    company: str
+    from_title: str
+    to_title: str
+
+
+class FactBankUsage(BaseModel):
+    """How a tailoring run used the fact bank."""
+
+    entries_matched: int = 0
+    titles_changed: list[FactBankTitleChange] = Field(default_factory=list)
+    # Bank bullets added to the candidate pool, and how many survived selection.
+    bullets_offered: int = 0
+    bullets_used: int = 0
+    skills_added: list[str] = Field(default_factory=list)
 
 
 class BulletSelectionSummary(BaseModel):
@@ -939,6 +958,8 @@ class ImproveResumeData(BaseModel):
 
     # Harness bullet selection summary (None unless max_bullets_per_entry or page_fit was requested)
     bullet_selection: BulletSelectionSummary | None = None
+    # How the fact bank widened the source; None when it was not used.
+    fact_bank: FactBankUsage | None = None
 
     # Writing critique: score from the code rules, critic notes, rewrite counts
     writing: WritingReport | None = None
