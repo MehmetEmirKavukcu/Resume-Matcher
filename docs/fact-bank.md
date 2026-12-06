@@ -207,6 +207,10 @@ Run: `cd apps/backend && uv run pytest` and `cd apps/frontend && npm run test`.
 - **Bank-only roles and projects** are never added. A possible extension: offer them as suggestions in the preview.
 - **Education, certifications, languages and awards** are not in the bank.
 - **File import** needs a configured AI provider; in agent mode Claude does it with `add_to_fact_bank`.
+- **The agent-mode picker can choose weak bullets.** `build_fact_bank_source` ranks by keyword overlap only. Meta bullets such as "Tools: …" or "Business context: …", and translations of master bullets, can win over the master's strongest bullets. The validator then checks the digits in each entry against only the picked bullets.
+  - Workaround: write from master plus bank, keep each entry's numbers within the picked bullets, and add further bank facts afterwards with `update_resume`.
+  - A possible fix: score by relevance rather than term overlap, or let the agent name the bullets it used.
+- **Master skills are re-added verbatim** by validation, so a typo in a master skill can only be fixed in the tailored copy afterwards.
 - **Not upstream:** the original project keeps its agent docs in `docs/agent/`, which its `.gitignore` excludes, so this feature is documented here instead.
 
 ### Design decisions
